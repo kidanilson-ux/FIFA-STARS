@@ -998,12 +998,44 @@ function backToSetup(){document.getElementById('updateScreen').classList.add('hi
 function finishUpdateAndEnter(){if(updateResultReady){try{localStorage.setItem('fifaStarsOnboardingDone','1')}catch(e){}document.getElementById('updateScreen').classList.add('hidden');}}
 function updateLog(message,kind=''){const log=document.getElementById('updateLog');const line=document.createElement('div');line.className=kind;line.textContent=message;log.appendChild(line);log.scrollTop=log.scrollHeight;}
 function updateProgress(value){document.getElementById('updateProgressBar').style.width=Math.max(0,Math.min(100,value))+'%';}
-async function startSquadUpdate(origin){document.getElementById('setupScreen').classList.add('hidden');document.getElementById('updateScreen').classList.remove('hidden');document.getElementById('updateDoneActions').classList.add('hidden');document.getElementById('updateLog').innerHTML='';document.getElementById('updateTitle').textContent='A verificar os dados instalados';document.getElementById('updateStatus').textContent='A preparar a atualização de plantéis, escalações e imagens…';updateResultReady=false;updateProgress(5);updateLog('A iniciar verificação da base local…');
+async function startSquadUpdate(origin){
+ document.getElementById('setupScreen').classList.add('hidden');
+ document.getElementById('updateScreen').classList.remove('hidden');
+ document.getElementById('updateDoneActions').classList.add('hidden');
+ document.getElementById('updateLog').innerHTML='';
+ document.getElementById('updateTitle').textContent='A verificar os dados instalados';
+ document.getElementById('updateStatus').textContent='A preparar a atualização de plantéis, escalações e imagens…';
+ updateResultReady=false;updateProgress(5);updateLog('A iniciar verificação da base local…');
  await new Promise(r=>setTimeout(r,250));updateProgress(22);updateLog('A procurar o pacote fifa-stars-data.json…');
  let pack=null;try{const response=await fetch('./fifa-stars-data.json?check='+Date.now(),{cache:'no-store'});if(response.ok)pack=await response.json();}catch(e){}
- updateProgress(55);if(pack&&Array.isArray(pack.players)){let count=0;for(const row of pack.players){if(Array.isArray(row)&&row[0]&&!P.some(p=>p[0]===row[0])){P.push(row);count++;}}try{localStorage.setItem('fifaStarsDataVersion',String(pack.version||'unknown'));localStorage.setItem('fifaStarsLastUpdate',new Date().toISOString());}catch(e){}updateLog('Pacote local lido: '+pack.players.length+' registos; '+count+' novos jogadores adicionados.', 'ok');if(pack.sourceNote)updateLog(pack.sourceNote,'warn');renderPlayers();renderSpecial();}else{updateLog('Não foi encontrado um servidor de atualização com dados novos. Mantivemos a base que já vinha instalada.','warn');} updateProgress(78);updateLog('A verificar fotografias e emblemas…');await new Promise(r=>setTimeout(r,350));
+ updateProgress(48);
+ const preference=(()=>{try{return localStorage.getItem('fifaStarsUpdatePreference')==='automatic'?'automatic':'confirm'}catch(e){return 'confirm'}})();
+ const verified=!!(pack&&(pack.verified===true||pack.confirmed===true||pack.verificationStatus==='verified'||pack.transferStatus==='confirmed'));
+ let added=0, applied=false;
+ if(pack&&Array.isArray(pack.players)&&pack.players.length){
+   const candidates=pack.players.filter(row=>Array.isArray(row)&&row[0]&&typeof row[0]==='string'&&row.length>=9);
+   const fresh=candidates.filter(row=>!P.some(p=>String(p[0]).toLocaleLowerCase('pt')===String(row[0]).toLocaleLowerCase('pt')&&String(p[4]).toLocaleLowerCase('pt')===String(row[4]||'').toLocaleLowerCase('pt')));
+   updateLog('Pacote encontrado: '+candidates.length+' registos válidos; '+fresh.length+' jogadores ainda não existentes.');
+   if(!verified){
+     updateLog('Pacote não identificado como verificado. Nenhum jogador foi aplicado para evitar rumores ou dados não confirmados.','warn');
+   }else if(!fresh.length){
+     updateLog('Não existem jogadores novos para adicionar.','ok');
+   }else{
+     const shouldApply=preference==='automatic'||window.confirm('Foram encontradas '+fresh.length+' entradas confirmadas na fonte indicada. Queres aplicar estas alterações ao plantel?');
+     if(shouldApply){
+       fresh.forEach(row=>P.push(row));added=fresh.length;applied=true;
+       try{localStorage.setItem('fifaStarsDataVersion',String(pack.version||'unknown'));localStorage.setItem('fifaStarsLastUpdate',new Date().toISOString())}catch(e){}
+       updateLog(added+' jogador(es) novo(s) aplicado(s) ao plantel. Modo: '+(preference==='automatic'?'automático':'com confirmação')+'.','ok');
+     }else updateLog('Alterações recusadas. A base instalada foi mantida sem alterações.','warn');
+   }
+   if(pack.sourceNote)updateLog(pack.sourceNote,'warn');
+ }else{
+   updateLog('Não foi encontrado um pacote com novos jogadores. Mantivemos a base que já vinha instalada.','warn');
+ }
+ updateProgress(78);updateLog('A verificar fotografias e emblemas…');await new Promise(r=>setTimeout(r,350));
+ if(applied){if(typeof renderPlayers==='function')renderPlayers();if(typeof renderSpecial==='function')renderSpecial();if(typeof hydrateWikiImages==='function')hydrateWikiImages(document)}
  if(location.protocol==='https:'&&'serviceWorker' in navigator){try{await navigator.serviceWorker.register('./sw.js');updateLog('Cache da aplicação preparada para utilização posterior.','ok')}catch(e){updateLog('Não foi possível preparar a cache offline neste endereço.','warn')}}else{updateLog('A cache offline e a instalação como app só ficam disponíveis depois de publicar em HTTPS.','warn')}
- updateProgress(100);document.getElementById('updateTitle').textContent='Verificação concluída';document.getElementById('updateStatus').textContent='Podes entrar. Se não existia um pacote mais recente, a versão atual foi mantida.';updateLog('Concluído. Os dados apresentados continuam limitados ao conteúdo efetivamente disponível no pacote.','ok');document.getElementById('updateDoneActions').classList.remove('hidden');updateResultReady=true;
+ updateProgress(100);document.getElementById('updateTitle').textContent='Verificação concluída';document.getElementById('updateStatus').textContent=added?'Os dados confirmados foram atualizados.':'A base instalada foi mantida; não foram aplicados dados não confirmados.';updateLog('Concluído. A preferência escolhida foi respeitada.','ok');document.getElementById('updateDoneActions').classList.remove('hidden');updateResultReady=true;
 }
 
 if(location.protocol==='https:'&&'serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
