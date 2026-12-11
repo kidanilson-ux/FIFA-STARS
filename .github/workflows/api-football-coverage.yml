@@ -1,0 +1,52 @@
+name: Discover API-Football coverage
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-football-coverage
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check API key
+        id: keycheck
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -z "$API_FOOTBALL_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "API_FOOTBALL_KEY ainda não foi adicionada aos GitHub Secrets. Nenhum pedido foi feito."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Discover competition coverage
+        if: steps.keycheck.outputs.configured == 'true'
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: node scripts/sync-api-football-coverage.mjs
+      - name: Commit coverage report
+        if: steps.keycheck.outputs.configured == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/api-football-coverage.json
+          if git diff --cached --quiet; then
+            echo "A cobertura não mudou; nada para publicar."
+          else
+            git commit -m "Update API-Football competition coverage"
+            git push
+          fi
