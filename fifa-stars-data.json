@@ -1,6 +1,21 @@
 {
-  "version": "40.0.0",
+  "version": "42.0.0",
   "updatedAt": "2026-12-11",
   "players": [],
-  "sourceNote": "Pacote inicial de atualização. Não contém plantéis oficiais; os dados locais existentes no site são mantidos. Ratings são estimativas de jogo."
+  "schema": {
+    "fields": [
+      "nome",
+      "posição",
+      "rating",
+      "seleção",
+      "clube",
+      "ritmo",
+      "remate",
+      "passe",
+      "drible"
+    ],
+    "ratingRange": "1-99",
+    "note": "Cada jogador deve ser uma lista com 9 campos nesta ordem. Só importar dados cuja fonte foi confirmada."
+  },
+  "sourceNote": "Base adicional vazia por opção: não foram inventados plantéis nem ratings oficiais. A importação de jogadores é feita no site e fica guardada no navegador."
 }
