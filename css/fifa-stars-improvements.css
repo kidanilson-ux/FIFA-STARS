@@ -28,3 +28,15 @@
  .hero{min-height:unset}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* V41 — filtros e ordenação do catálogo */
+#players .head .fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#players .head .fields input{flex:1 1 190px;min-width:170px}
+#players .head .fields select{flex:1 1 155px;min-width:145px;max-width:230px}
+.compare-row{grid-template-columns:42px minmax(0,1fr) 42px}
+.compare-row span:first-child,.compare-row span:last-child{text-align:center;font-weight:800}
+.compare-track{height:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:transparent;overflow:visible}
+.compare-track i,.compare-track b{height:10px;border-radius:20px;display:block}
+.compare-track i{justify-self:end;background:var(--cyan)}
+.compare-track b{justify-self:start;background:var(--lime)}
+@media(max-width:720px){#players .head .fields select{max-width:none;flex-basis:100%}}
