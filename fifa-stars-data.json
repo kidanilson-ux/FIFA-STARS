@@ -1,5 +1,5 @@
 {
-  "version": "42.0.0",
+  "version": "43.0.0",
   "updatedAt": "2026-12-11",
   "players": [],
   "schema": {
@@ -15,7 +15,10 @@
       "drible"
     ],
     "ratingRange": "1-99",
-    "note": "Cada jogador deve ser uma lista com 9 campos nesta ordem. Só importar dados cuja fonte foi confirmada."
+    "note": "Cada jogador deve ser uma lista com 9 campos nesta ordem. O atualizador só aplica automaticamente pacotes identificados como verificados/confirmados. Não incluir rumores."
   },
-  "sourceNote": "Base adicional vazia por opção: não foram inventados plantéis nem ratings oficiais. A importação de jogadores é feita no site e fica guardada no navegador."
+  "sourceNote": "Base adicional vazia por opção: não foram inventados plantéis nem ratings oficiais. A importação de jogadores é feita no site e fica guardada no navegador.",
+  "verified": false,
+  "verificationStatus": "not_connected",
+  "sourceProvider": null
 }
