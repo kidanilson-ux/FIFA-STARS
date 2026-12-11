@@ -1,0 +1,124 @@
+/* FIFA STARS V40 — progressive enhancement layer; original game logic remains intact. */
+(() => {
+  "use strict";
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+
+  function addAccessibility() {
+    const main = $("main");
+    if (main && !$(".skip-link")) {
+      const link = document.createElement("a");
+      link.className = "skip-link";
+      link.href = "#home";
+      link.textContent = "Saltar para o conteúdo";
+      document.body.prepend(link);
+    }
+    $$("nav button[data-tab]").forEach(button => {
+      button.setAttribute("aria-controls", button.dataset.tab);
+      button.setAttribute("aria-label", "Abrir separador " + button.textContent.trim());
+    });
+    $$(".tab").forEach(section => {
+      section.setAttribute("role", "region");
+      section.setAttribute("aria-label", section.id);
+    });
+  }
+
+  function addPlayerComparator() {
+    const section = $("#players");
+    if (!section || $("#playerCompare")) return;
+    const panel = document.createElement("section");
+    panel.id = "playerCompare";
+    panel.className = "compare-panel";
+    panel.innerHTML = '<h3>Comparador de jogadores</h3><p class="muted">Compara os ratings apresentados no FIFA STARS. Estes valores são estimativas de jogo.</p><div class="compare-controls"><label>Primeiro jogador<select id="comparePlayerA"></select></label><label>Segundo jogador<select id="comparePlayerB"></select></label></div><div id="compareOutput" class="compare-result" aria-live="polite"><p class="muted">Escolhe dois jogadores para comparar.</p></div>';
+    const catalog = $("#playerCatalog");
+    if (catalog) section.insertBefore(panel, catalog);
+    const fill = () => {
+      if (!Array.isArray(window.__fifaStarsPlayers)) return;
+      const players = window.__fifaStarsPlayers;
+      const a = $("#comparePlayerA"), b = $("#comparePlayerB");
+      if (!a || !b || a.options.length) return;
+      players.forEach((p, index) => {
+        const label = (p[0] || "Jogador") + " · " + (p[1] || "?") + " · " + (p[2] || "?");
+        a.add(new Option(label, index));
+        b.add(new Option(label, index));
+      });
+      if (b.options.length > 1) b.selectedIndex = 1;
+      a.addEventListener("change", render);
+      b.addEventListener("change", render);
+      render();
+    };
+    function render() {
+      const players = window.__fifaStarsPlayers || [];
+      const p1 = players[Number($("#comparePlayerA")?.value)];
+      const p2 = players[Number($("#comparePlayerB")?.value)];
+      const output = $("#compareOutput");
+      if (!p1 || !p2 || !output) return;
+      const stats = p => ({Overall:Number(p[2])||0, Ritmo:Number(p[5])||0, Remate:Number(p[6])||0, Passe:Number(p[7])||0, Drible:Number(p[8])||0});
+      const x=stats(p1), y=stats(p2);
+      output.innerHTML = '<div class="compare-summary"><span>' + safe(p1[0]) + '</span><span>' + safe(p2[0]) + '</span></div>' +
+        Object.keys(x).map(k => '<div class="compare-row"><span>'+x[k]+'</span><div><small>'+k+'</small><div class="compare-track"><i style="width:'+Math.min(100,x[k])+'%"></i><b style="width:'+Math.min(100,y[k])+'%"></b></div></div><span>'+y[k]+'</span></div>').join("");
+    }
+    function safe(value) { return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    const waitForPlayers = () => {
+      if (Array.isArray(window.__fifaStarsPlayers)) fill();
+      else setTimeout(waitForPlayers, 250);
+    };
+    waitForPlayers();
+  }
+
+  function exposePlayersForComparator() {
+    try {
+      // The original script declares P as a top-level lexical binding.
+      if (typeof P !== "undefined" && Array.isArray(P)) window.__fifaStarsPlayers = P;
+    } catch (_) {}
+  }
+
+  function setupInstallPrompt() {
+    let deferred = null;
+    const home = $("#home .hero-copy");
+    if (!home || $("#installFifaApp")) return;
+    const button = document.createElement("button");
+    button.id = "installFifaApp";
+    button.className = "install-app-button";
+    button.type = "button";
+    button.textContent = "Instalar FIFA STARS";
+    home.append(button);
+    const note = document.createElement("p");
+    note.className = "offline-note";
+    note.textContent = "A instalação depende do suporte do navegador. Algumas funções continuam a precisar de Internet.";
+    home.append(note);
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferred = event;
+      button.classList.add("visible");
+    });
+    button.addEventListener("click", async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+      button.classList.remove("visible");
+    });
+    window.addEventListener("appinstalled", () => {
+      button.classList.remove("visible");
+      note.textContent = "FIFA STARS instalado neste dispositivo.";
+    });
+  }
+
+  function registerOfflineSupport() {
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("./sw.js").catch(error => console.warn("FIFA STARS: não foi possível registar a cache offline.", error));
+    }
+  }
+
+  function start() {
+    addAccessibility();
+    exposePlayersForComparator();
+    addPlayerComparator();
+    setupInstallPrompt();
+    registerOfflineSupport();
+    window.addEventListener("load", exposePlayersForComparator, {once:true});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
+  else start();
+})();
