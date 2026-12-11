@@ -125,6 +125,86 @@
     if (meta) meta.textContent = rows.length + " de " + players.length + " jogadores apresentados. Os ratings são estimativas do FIFA STARS.";
   }
 
+
+  function setupPlayerDataManager() {
+    const section = $("#players");
+    const catalog = $("#playerCatalog");
+    if (!section || !catalog || $("#playerDataManager")) return;
+    const panel = document.createElement("section");
+    panel.id = "playerDataManager";
+    panel.className = "data-manager";
+    panel.innerHTML = '<div><h3>Atualizar base de jogadores</h3><p class="muted">Importa um ficheiro JSON com jogadores verificados por ti. Os dados originais não são apagados. As alterações importadas ficam guardadas apenas neste navegador.</p></div><div class="data-manager-actions"><label class="file-picker">Escolher ficheiro JSON<input id="playerDataFile" type="file" accept=".json,application/json"></label><button type="button" id="exportPlayerData">Exportar base adicional</button><button type="button" id="downloadPlayerTemplate">Descarregar modelo</button></div><p id="playerDataStatus" class="muted" role="status" aria-live="polite">Formato: { "players": [[nome, posição, rating, seleção, clube, ritmo, remate, passe, drible]] }</p>';
+    catalog.insertAdjacentElement("afterend", panel);
+    const status = $("#playerDataStatus");
+    const report = message => { status.textContent = message; };
+    const storageKey = "fifa-stars-extra-players-v1";
+    const readStored = () => {
+      try { const data = JSON.parse(localStorage.getItem(storageKey) || "[]"); return Array.isArray(data) ? data : []; }
+      catch (_) { return []; }
+    };
+    const validPlayer = p => Array.isArray(p) && p.length >= 9 &&
+      typeof p[0] === "string" && p[0].trim().length > 1 &&
+      typeof p[1] === "string" && p[1].trim().length > 0 &&
+      Number.isInteger(Number(p[2])) && Number(p[2]) >= 1 && Number(p[2]) <= 99 &&
+      ["pace","shooting","passing","dribbling"].every((_,i) => Number.isFinite(Number(p[i+5])) && Number(p[i+5]) >= 0 && Number(p[i+5]) <= 99) &&
+      typeof p[3] === "string" && typeof p[4] === "string";
+    const mergeIntoMemory = rows => {
+      if (typeof P === "undefined" || !Array.isArray(P)) return;
+      const keys = new Set(P.map(p => String(p[0]).toLocaleLowerCase("pt") + "|" + String(p[4]).toLocaleLowerCase("pt")));
+      rows.forEach(p => {
+        const key = String(p[0]).toLocaleLowerCase("pt") + "|" + String(p[4]).toLocaleLowerCase("pt");
+        if (!keys.has(key)) { P.push(p); keys.add(key); }
+      });
+      window.__fifaStarsPlayers = P;
+    };
+    const stored = readStored();
+    if (stored.length) mergeIntoMemory(stored);
+    const refresh = () => {
+      if (typeof renderPlayers === "function") renderPlayers();
+      renderEnhancedPlayers();
+      const count = readStored().length;
+      report(count + " jogador(es) adicional(is) guardado(s) neste navegador. Os dados originais foram preservados.");
+    };
+    $("#playerDataFile").addEventListener("change", async event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || !Array.isArray(parsed.players)) throw new Error("O ficheiro tem de conter uma lista 'players'.");
+        const invalid = parsed.players.filter(p => !validPlayer(p));
+        if (invalid.length) throw new Error(invalid.length + " registo(s) inválido(s). Confirma os 9 campos e os ratings entre 0 e 99.");
+        const existing = readStored();
+        const keys = new Set(existing.map(p => String(p[0]).toLocaleLowerCase("pt") + "|" + String(p[4]).toLocaleLowerCase("pt")));
+        const fresh = parsed.players.filter(p => {
+          const key = String(p[0]).toLocaleLowerCase("pt") + "|" + String(p[4]).toLocaleLowerCase("pt");
+          if (keys.has(key)) return false;
+          keys.add(key); return true;
+        });
+        const merged = existing.concat(fresh);
+        localStorage.setItem(storageKey, JSON.stringify(merged));
+        mergeIntoMemory(fresh);
+        refresh();
+        report(fresh.length + " jogador(es) novo(s) importado(s). " + (parsed.sourceNote ? "Fonte indicada: " + parsed.sourceNote : "Atenção: o ficheiro não indicou a fonte dos dados."));
+      } catch (error) { report("Não foi possível importar: " + error.message); }
+      event.target.value = "";
+    });
+    $("#exportPlayerData").addEventListener("click", () => {
+      const payload = {version:"1.0",updatedAt:new Date().toISOString().slice(0,10),sourceNote:"Dados adicionais guardados localmente pelo utilizador.",players:readStored()};
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href=url; a.download="fifa-stars-jogadores-adicionais.json"; a.click(); URL.revokeObjectURL(url);
+      report("Exportação preparada.");
+    });
+    $("#downloadPlayerTemplate").addEventListener("click", () => {
+      const payload = {version:"1.0",updatedAt:new Date().toISOString().slice(0,10),sourceNote:"Indica aqui a fonte consultada.",players:[["Nome do jogador","PL",80,"Portugal","Clube",80,80,80,80]]};
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href=url; a.download="modelo-jogadores-fifa-stars.json"; a.click(); URL.revokeObjectURL(url);
+      report("Modelo descarregado. Substitui o exemplo por dados confirmados antes de importar.");
+    });
+    if (stored.length) report(stored.length + " jogador(es) adicional(is) recuperado(s) deste navegador.");
+  }
+
   function setupInstallPrompt() {
     let deferred = null;
     const home = $("#home .hero-copy");
@@ -167,9 +247,10 @@
     addAccessibility();
     exposePlayersForComparator();
     addPlayerComparator();
+    setupPlayerDataManager();
     setupInstallPrompt();
     registerOfflineSupport();
-    window.addEventListener("load", () => { exposePlayersForComparator(); addPlayerCatalogTools(); renderEnhancedPlayers(); }, {once:true});
+    window.addEventListener("load", () => { exposePlayersForComparator(); addPlayerCatalogTools(); setupPlayerDataManager(); const search=$("#playerSearch"), filter=$("#playerFilter"); search?.addEventListener("input", renderEnhancedPlayers); filter?.addEventListener("change", renderEnhancedPlayers); renderEnhancedPlayers(); }, {once:true});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
   else start();
