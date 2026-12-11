@@ -1,4 +1,4 @@
-const CACHE_NAME = "fifa-stars-v40";
+const CACHE_NAME = "fifa-stars-v41";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./css/fifa-stars-improvements.css", "./js/fifa-stars-improvements.js"];
 
 self.addEventListener("install", event => {
