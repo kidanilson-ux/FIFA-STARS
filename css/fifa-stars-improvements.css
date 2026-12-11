@@ -1,0 +1,30 @@
+/* FIFA STARS V40 — responsive and accessibility improvements */
+:root{color-scheme:dark;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--lime,#c8ff3d)!important;outline-offset:3px!important}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:1000;background:var(--lime);color:#081018;padding:10px 14px;border-radius:10px;font-weight:800}
+.skip-link:focus{top:12px}
+.nav nav{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.nav nav button{flex:0 0 auto;white-space:nowrap}
+.compare-panel{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#142139,#0d1524)}
+.compare-panel h3{margin:0 0 6px}
+.compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.compare-controls label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+.compare-controls select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0b1423;color:var(--txt)}
+.compare-result{display:grid;gap:8px;margin-top:12px}
+.compare-row{display:grid;grid-template-columns:minmax(0,1fr) 1.4fr minmax(0,1fr);align-items:center;gap:8px;font-size:13px}
+.compare-row span:first-child{text-align:right}.compare-row span:last-child{text-align:left}
+.compare-track{height:9px;display:flex;overflow:hidden;border-radius:99px;background:#26344b}
+.compare-track i{display:block;height:100%;background:var(--cyan)}.compare-track b{display:block;height:100%;background:var(--lime)}
+.compare-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.install-app-button{display:none;margin-top:10px}
+.install-app-button.visible{display:inline-flex}
+.offline-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:720px){
+ .nav{align-items:flex-start;flex-direction:column;padding:10px 12px;gap:8px}
+ .nav nav{width:100%;padding-bottom:5px}
+ .nav nav button{font-size:12px;padding:9px 11px}
+ .compare-controls{grid-template-columns:1fr}
+ .compare-row{gap:5px;font-size:11px}
+ .hero{min-height:unset}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
