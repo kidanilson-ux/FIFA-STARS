@@ -1,5 +1,5 @@
 const CACHE_NAME = "fifa-stars-v42";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./css/fifa-stars-improvements.css", "./js/fifa-stars-improvements.js"];
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.svg", "./icon-512.svg", "./css/fifa-stars-improvements.css", "./js/fifa-stars-improvements.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
