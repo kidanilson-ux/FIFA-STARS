@@ -73,6 +73,58 @@
     } catch (_) {}
   }
 
+
+  function addPlayerCatalogTools() {
+    const section = $("#players");
+    const fields = section?.querySelector(".head .fields");
+    if (!fields || $("#playerPositionFilter")) return;
+    const position = document.createElement("select");
+    position.id = "playerPositionFilter";
+    position.setAttribute("aria-label", "Filtrar por posição");
+    position.innerHTML = '<option value="">Todas as posições</option>';
+    const club = document.createElement("select");
+    club.id = "playerClubFilter";
+    club.setAttribute("aria-label", "Filtrar por clube");
+    club.innerHTML = '<option value="">Todos os clubes</option>';
+    const sort = document.createElement("select");
+    sort.id = "playerSort";
+    sort.setAttribute("aria-label", "Ordenar jogadores");
+    sort.innerHTML = '<option value="overall">Melhor classificação</option><option value="name">Nome (A–Z)</option><option value="pace">Mais ritmo</option>';
+    fields.append(position, club, sort);
+    [position, club, sort].forEach(control => control.addEventListener("change", renderEnhancedPlayers));
+    const populate = () => {
+      const players = window.__fifaStarsPlayers;
+      if (!Array.isArray(players) || !players.length) return;
+      const positions = [...new Set(players.map(p => String(p[1] || "").trim()).filter(Boolean))].sort();
+      const clubs = [...new Set(players.map(p => String(p[4] || "").trim()).filter(Boolean).filter(x => x !== "Lenda" && x !== "Bola de Ouro"))].sort((a,b)=>a.localeCompare(b,"pt"));
+      positions.forEach(value => position.add(new Option(value, value)));
+      clubs.forEach(value => club.add(new Option(value, value)));
+    };
+    populate();
+  }
+
+  function renderEnhancedPlayers() {
+    const players = window.__fifaStarsPlayers;
+    const catalog = $("#playerCatalog");
+    if (!Array.isArray(players) || !catalog || typeof playerCard !== "function") return;
+    const query = ($("#playerSearch")?.value || "").trim().toLocaleLowerCase("pt");
+    const category = $("#playerFilter")?.value || "";
+    const position = $("#playerPositionFilter")?.value || "";
+    const club = $("#playerClubFilter")?.value || "";
+    const sort = $("#playerSort")?.value || "overall";
+    let rows = players.filter(p => {
+      const isLegend = p[4] === "Lenda", isAward = p[4] === "Bola de Ouro";
+      const categoryOK = !category || (category === "legend" && isLegend) || (category === "award" && isAward) || (category === "club" && !isLegend && !isAward);
+      const searchable = p.join(" ").toLocaleLowerCase("pt");
+      return categoryOK && (!query || searchable.includes(query)) && (!position || p[1] === position) && (!club || p[4] === club);
+    });
+    rows.sort((a,b) => sort === "name" ? String(a[0]).localeCompare(String(b[0]),"pt") : sort === "pace" ? (Number(b[5])||0)-(Number(a[5])||0) : (Number(b[2])||0)-(Number(a[2])||0));
+    catalog.innerHTML = rows.map(p => playerCard(p, null)).join("") || '<div class="notice">Não foram encontrados jogadores com estes filtros. Altera a pesquisa ou limpa os filtros.</div>';
+    if (typeof hydrateWikiImages === "function") hydrateWikiImages(catalog);
+    const meta = $("#playerCatalogMeta");
+    if (meta) meta.textContent = rows.length + " de " + players.length + " jogadores apresentados. Os ratings são estimativas do FIFA STARS.";
+  }
+
   function setupInstallPrompt() {
     let deferred = null;
     const home = $("#home .hero-copy");
@@ -117,7 +169,7 @@
     addPlayerComparator();
     setupInstallPrompt();
     registerOfflineSupport();
-    window.addEventListener("load", exposePlayersForComparator, {once:true});
+    window.addEventListener("load", () => { exposePlayersForComparator(); addPlayerCatalogTools(); renderEnhancedPlayers(); }, {once:true});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
   else start();
