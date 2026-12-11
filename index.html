@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="FIFA STARS — universo de futebol, clubes, seleções e jogadores."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>FIFA STARS V39 — Immersive Football</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="FIFA STARS — plataforma independente para descobrir jogadores, clubes, seleções e criar equipas de futebol."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>FIFA STARS V40 — Football Universe</title>
 
 <style>
 :root{--bg:#080d18;--panel:#111a2b;--panel2:#18253b;--line:#2b3b56;--txt:#eef4ff;--muted:#9aabc5;--lime:#c8ff3d;--cyan:#50d9ff;--red:#ff7888}
@@ -379,7 +379,8 @@ footer{border-color:var(--line)!important}
 .player-card-meta{display:flex;align-items:center;justify-content:center;gap:7px;text-align:left}.player-club-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:38px;flex:0 0 34px}.player-club-mark .club-crest-wrap{width:32px;height:36px;flex:0 0 32px;padding:3px;border-radius:0}.player-club-mark .club-crest-wrap img{padding:1px;background:transparent}.player-club-mark .crest-fallback{font-size:8px}
 
 .fsp-more{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 12px;color:var(--muted);font-size:12px}.fsp-more a{color:var(--cyan);text-decoration:underline;font-weight:800}
-</style></head>
+</style><link rel="stylesheet" href="css/fifa-stars-improvements.css">
+</head>
 <body>
 <div id="welcomeScreen" class="welcome"><div class="welcome-card"><div class="eyebrow">BEM-VINDO AO UNIVERSO DO FUTEBOL</div><h1>FIFA <span style="color:var(--lime)">STARS</span></h1><div class="onboard-bio"><img id="welcomeBioPhoto" alt="Foto pequena do criador" src="" onerror="this.style.display='none'"><span class="bio-placeholder" id="welcomeBioFallback">⚽</span><p><b>Idanilson Neto</b><br>Biografia do criador · Projeto FIFA STARS</p></div><p>Olá, sou o Idanilson Neto e dou-te as boas-vindas ao FIFA STARS! Este é um espaço para criares equipas, escolheres entre clubes e seleções, descobrires jogadores e lendas e montares os teus próprios plantéis. Podes desafiar a inteligência artificial ou jogar com um amigo, no mesmo dispositivo ou através de uma ligação online. Na aba Conta podes apresentar o teu perfil e partilhar os teus IDs de jogo para os teus amigos te encontrarem nas plataformas.</p><p><b>Prepara a tua equipa, escolhe a tua estratégia e entra em campo!</b></p><div class="welcome-actions"><button class="primary" onclick="skipWelcome()">PULAR →</button><span class="muted">Ao continuar, vais para a página principal e podes usar todas as abas.</span></div></div></div>
 <div id="setupScreen" class="onboard-screen hidden" aria-label="Preparar FIFA STARS">
@@ -451,7 +452,7 @@ footer{border-color:var(--line)!important}
 </div><div class="actions" style="margin-top:14px"><button class="primary" onclick="saveProfile()">Guardar perfil</button><button onclick="shareProfile()">Copiar perfil para partilhar</button></div><p id="profileStatus" class="muted" aria-live="polite">Os dados ficam guardados neste navegador.</p></div>
 <div class="panel"><h3>O teu cartão de jogador</h3><div id="profileCard" class="card"><h2>Manager</h2><p class="muted">Guarda o teu perfil para veres aqui os teus IDs.</p></div><h3 style="margin-top:18px">Ver perfil de outro jogador</h3><p class="muted">Cola aqui o texto que um amigo partilhou contigo.</p><textarea id="friendProfileInput" placeholder="Cola aqui o perfil partilhado..."></textarea><button onclick="showFriendProfile()">Ver perfil do amigo</button><div id="friendProfileCard" style="margin-top:12px"></div></div></div>
 <div class="notice"><b>Como funciona:</b> esta versão não tem servidor nem uma lista pública online de jogadores. O teu perfil fica guardado no teu dispositivo; para outros o verem, usa «Copiar perfil para partilhar» e envia o texto. Depois podem usar os IDs para te procurar e adicionar diretamente na respetiva consola ou plataforma. No campo Google usa o nome público do Google Play Games, nunca o teu endereço Gmail.</div></section>
-</main><footer>FIFA STARS V19 · Projeto independente de fãs. Não afiliado à EA SPORTS ou à FIFA.</footer>
+</main><footer>FIFA STARS V40 · Projeto escolar independente. Não afiliado à EA SPORTS ou à FIFA. Ratings e dados podem ser estimativas ou demonstrações.</footer>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 const clubs=[
@@ -1161,4 +1162,5 @@ function socialSaveLinks(){socialState.links={whatsapp:document.getElementById('
  $('fmRandom').addEventListener('click',()=>{const ids=Object.keys(playlists);const current=panel.querySelector('[data-playlist].active')?.dataset.playlist;let choices=ids.filter(id=>id!==current);const pick=choices[Math.floor(Math.random()*choices.length)];playEdition(pick);note.textContent='Edição escolhida aleatoriamente: '+(Number(pick)>=24?'EA SPORTS FC ':'FIFA ')+pick+'. '+note.textContent;});
 })();
 </script>
+<script src="js/fifa-stars-improvements.js" defer></script>
 </body></html>
