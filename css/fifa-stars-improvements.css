@@ -40,3 +40,12 @@
 .compare-track i{justify-self:end;background:var(--cyan)}
 .compare-track b{justify-self:start;background:var(--lime)}
 @media(max-width:720px){#players .head .fields select{max-width:none;flex-basis:100%}}
+
+/* V42 — gestor local de dados */
+.data-manager{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#142139,#0b1422);display:grid;gap:12px}
+.data-manager h3{margin:0 0 5px}
+.data-manager-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.file-picker{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:750;cursor:pointer}
+.file-picker input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.data-manager button{min-height:42px}
+#playerDataStatus{margin:0;font-size:13px}
