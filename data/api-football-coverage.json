@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-12T19:36:13.833Z",
+  "fetchedAt": "2026-12-13T19:02:05.545Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1247,
-  "competitionsWithPlayerCoverage": 497,
+  "competitionsWithPlayerCoverage": 494,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -5351,14 +5351,14 @@
       "country": "China",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -13753,9 +13753,9 @@
       ],
       "coverage": {
         "players": false,
-        "standings": false,
+        "standings": true,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -13775,7 +13775,7 @@
         "standings": true,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14763,7 +14763,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -15010,7 +15010,7 @@
         "standings": true,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -19544,15 +19544,15 @@
       "country": "Uruguay",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
           "statistics_players": false
         }
       }
@@ -23572,16 +23572,16 @@
       "country": "World",
       "type": "Cup",
       "currentSeasons": [
-        2023
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
