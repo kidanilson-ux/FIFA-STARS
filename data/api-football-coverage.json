@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-13T19:02:05.545Z",
+  "fetchedAt": "2026-12-14T20:46:32.430Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1247,
-  "competitionsWithPlayerCoverage": 494,
+  "competitionsWithPlayerCoverage": 495,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -21029,7 +21029,7 @@
         2026
       ],
       "coverage": {
-        "players": false,
+        "players": true,
         "standings": true,
         "fixtures": {
           "events": true,
