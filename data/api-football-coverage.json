@@ -1,6 +1,6 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-16T00:19:07.258Z",
+  "fetchedAt": "2026-12-16T15:21:31.986Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1247,
   "competitionsWithPlayerCoverage": 495,
@@ -10411,7 +10411,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
