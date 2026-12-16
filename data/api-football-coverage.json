@@ -1,6 +1,6 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-14T20:46:32.430Z",
+  "fetchedAt": "2026-12-16T00:19:07.258Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1247,
   "competitionsWithPlayerCoverage": 495,
@@ -639,14 +639,14 @@
       "country": "Argentina",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -4769,7 +4769,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -10006,13 +10006,13 @@
       "country": "Hong-Kong",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
+          "events": false,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -10386,14 +10386,14 @@
       "country": "Iceland",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
