@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-17T10:56:26.688Z",
+  "fetchedAt": "2026-12-18T10:30:24.646Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1247,
-  "competitionsWithPlayerCoverage": 489,
+  "competitionsWithPlayerCoverage": 487,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -1057,14 +1057,14 @@
       "country": "Australia",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -1728,7 +1728,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -4553,14 +4553,14 @@
       "country": "Brazil",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -10861,14 +10861,14 @@
       "country": "Ireland",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -10899,16 +10899,16 @@
       "country": "Ireland",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -16276,14 +16276,14 @@
       "country": "Saudi-Arabia",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -22913,7 +22913,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -22986,7 +22986,7 @@
         2026
       ],
       "coverage": {
-        "players": false,
+        "players": true,
         "standings": true,
         "fixtures": {
           "events": true,
