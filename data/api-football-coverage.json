@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-18T10:30:24.646Z",
+  "fetchedAt": "2026-12-19T10:00:01.390Z",
   "status": "coverage_discovery_only",
-  "totalCompetitions": 1247,
-  "competitionsWithPlayerCoverage": 487,
+  "totalCompetitions": 1246,
+  "competitionsWithPlayerCoverage": 484,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -1076,7 +1076,7 @@
       "country": "Australia",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
@@ -8166,13 +8166,13 @@
         2026
       ],
       "coverage": {
-        "players": false,
+        "players": true,
         "standings": false,
         "fixtures": {
           "events": true,
           "lineups": true,
           "statistics_fixtures": true,
-          "statistics_players": false
+          "statistics_players": true
         }
       }
     },
@@ -12881,7 +12881,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -13069,7 +13069,7 @@
       ],
       "coverage": {
         "players": true,
-        "standings": true,
+        "standings": false,
         "fixtures": {
           "events": true,
           "lineups": true,
@@ -14402,7 +14402,7 @@
         "standings": true,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14543,39 +14543,20 @@
     },
     {
       "id": 250,
-      "name": "Division Profesional - Apertura",
+      "name": "Division Profesional",
       "country": "Paraguay",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
-        }
-      }
-    },
-    {
-      "id": 252,
-      "name": "Division Profesional - Clausura",
-      "country": "Paraguay",
-      "type": "League",
-      "currentSeasons": [
-        2026
-      ],
-      "coverage": {
-        "players": true,
-        "standings": true,
-        "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -21729,16 +21710,16 @@
       "country": "World",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -21824,16 +21805,16 @@
       "country": "World",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
