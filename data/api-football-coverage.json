@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-19T10:00:01.390Z",
+  "fetchedAt": "2026-12-20T10:06:01.846Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1246,
-  "competitionsWithPlayerCoverage": 484,
+  "competitionsWithPlayerCoverage": 483,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -645,7 +645,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -8644,7 +8644,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -11963,15 +11963,15 @@
       "country": "Kazakhstan",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
           "statistics_players": false
         }
       }
@@ -13356,7 +13356,7 @@
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -16263,7 +16263,7 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -22895,7 +22895,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
