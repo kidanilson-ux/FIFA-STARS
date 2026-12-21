@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-20T10:06:01.846Z",
+  "fetchedAt": "2026-12-21T11:44:58.314Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1246,
-  "competitionsWithPlayerCoverage": 483,
+  "competitionsWithPlayerCoverage": 481,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -11982,14 +11982,14 @@
       "country": "Kazakhstan",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -13546,7 +13546,7 @@
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -15326,14 +15326,14 @@
       "country": "Qatar",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
