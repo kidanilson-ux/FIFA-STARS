@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-22T11:29:50.293Z",
+  "fetchedAt": "2026-12-23T11:26:23.647Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1246,
-  "competitionsWithPlayerCoverage": 480,
+  "competitionsWithPlayerCoverage": 479,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -646,7 +646,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -10527,8 +10527,8 @@
         "fixtures": {
           "events": true,
           "lineups": true,
-          "statistics_fixtures": false,
-          "statistics_players": false
+          "statistics_fixtures": true,
+          "statistics_players": true
         }
       }
     },
@@ -11608,10 +11608,10 @@
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": false,
-          "lineups": false,
-          "statistics_fixtures": false,
-          "statistics_players": false
+          "events": true,
+          "lineups": true,
+          "statistics_fixtures": true,
+          "statistics_players": true
         }
       }
     },
@@ -21330,16 +21330,16 @@
       "country": "World",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
