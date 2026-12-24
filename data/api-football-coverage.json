@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-23T11:26:23.647Z",
+  "fetchedAt": "2026-12-24T11:25:54.768Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1246,
-  "competitionsWithPlayerCoverage": 479,
+  "competitionsWithPlayerCoverage": 474,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -449,16 +449,16 @@
       "country": "Argentina",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -525,14 +525,14 @@
       "country": "Argentina",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -6586,16 +6586,16 @@
       "country": "Ecuador",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -11605,7 +11605,7 @@
         2026
       ],
       "coverage": {
-        "players": false,
+        "players": true,
         "standings": false,
         "fixtures": {
           "events": true,
@@ -12362,14 +12362,14 @@
       "country": "Lebanon",
       "type": "Cup",
       "currentSeasons": [
-        2025
+        2026
       ],
       "coverage": {
         "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -12882,7 +12882,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14091,14 +14091,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14110,14 +14110,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14262,16 +14262,16 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -14357,7 +14357,8 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2026,
+        2027
       ],
       "coverage": {
         "players": false,
@@ -18081,16 +18082,16 @@
       "country": "Sweden",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": true,
+        "players": false,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -18100,16 +18101,16 @@
       "country": "Sweden",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -19151,7 +19152,7 @@
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": false,
+          "events": true,
           "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
@@ -20304,14 +20305,14 @@
       "country": "World",
       "type": "Cup",
       "currentSeasons": [
-        2025
+        2027
       ],
       "coverage": {
         "players": false,
-        "standings": true,
+        "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
