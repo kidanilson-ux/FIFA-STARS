@@ -1,9 +1,9 @@
 {
   "source": "API-Football",
-  "fetchedAt": "2026-12-24T11:25:54.768Z",
+  "fetchedAt": "2026-12-25T11:29:12.586Z",
   "status": "coverage_discovery_only",
   "totalCompetitions": 1246,
-  "competitionsWithPlayerCoverage": 474,
+  "competitionsWithPlayerCoverage": 461,
   "note": "Este ficheiro mapeia cobertura. Não representa plantéis completos nem aplica transferências.",
   "competitions": [
     {
@@ -392,14 +392,14 @@
       "country": "Argentina",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": false,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -468,14 +468,14 @@
       "country": "Argentina",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -487,14 +487,14 @@
       "country": "Argentina",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -4249,14 +4249,14 @@
       "country": "Brazil",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -5446,16 +5446,16 @@
       "country": "Colombia",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
@@ -5465,14 +5465,14 @@
       "country": "Colombia",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -5484,14 +5484,14 @@
       "country": "Colombia",
       "type": "Cup",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
-        "standings": false,
+        "players": false,
+        "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -6650,7 +6650,7 @@
         "standings": false,
         "fixtures": {
           "events": true,
-          "lineups": false,
+          "lineups": true,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14053,14 +14053,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14072,14 +14072,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
         "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14148,14 +14148,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14167,14 +14167,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14186,14 +14186,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14205,14 +14205,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14224,14 +14224,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -14243,14 +14243,14 @@
       "country": "Norway",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
+          "events": false,
+          "lineups": false,
           "statistics_fixtures": false,
           "statistics_players": false
         }
@@ -18329,16 +18329,16 @@
       "country": "Sweden",
       "type": "League",
       "currentSeasons": [
-        2026
+        2027
       ],
       "coverage": {
-        "players": true,
+        "players": false,
         "standings": true,
         "fixtures": {
-          "events": true,
-          "lineups": true,
-          "statistics_fixtures": true,
-          "statistics_players": true
+          "events": false,
+          "lineups": false,
+          "statistics_fixtures": false,
+          "statistics_players": false
         }
       }
     },
